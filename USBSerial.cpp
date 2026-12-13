@@ -214,7 +214,18 @@ size_t USBSerial::write(const uint8_t *buffer, size_t size)
 
 void USBSerial::flush()
 {
-  while (USBCDC_bytesInUSBBuffer(CDC0_INTFNUM) > 0);            // wait till all send
+  // USBCDC_bytesInUSBBuffer() counts bytes received FROM the host, not bytes
+  // still queued for it, so the old loop watched the wrong direction and could
+  // spin forever while unread input sat in the RX buffer.  Wait on the TX side
+  // instead, with a bound so a dead host cannot hang the sketch.
+  WORD bytesSent, bytesReceived;
+  unsigned int timeout = USB_TX_TIMEOUT;
+
+  while (USBCDC_intfStatus(CDC0_INTFNUM, &bytesSent, &bytesReceived) & kUSBCDC_waitingForSend){
+    if (timeout-- == 0){
+      break;
+    }
+  }
 }
 
 int USBSerial::peek()
