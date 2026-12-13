@@ -1,0 +1,69 @@
+msp430-usb-serial
+=================
+
+This repository is a standalone, independently maintained copy of the
+USBSerial library shipped with the Energia MSP430 core. It is not
+affiliated with, endorsed by, or supported by Texas Instruments or the
+Energia project.
+
+Upstream
+--------
+
+  framework-energiamsp430 1.10810.210219
+  (PlatformIO package, from Energia msp430-lg-core)
+
+  Original locations:
+    https://github.com/energia/msp430-lg-core  (libraries/USBSerial)
+    https://github.com/energia/Energia          (hardware/msp430/libraries/USBSerial)
+
+The unmodified upstream state is preserved in this repository as git tag
+`upstream-1.10810.210219`. Per-file SHA-256 checksums of that state are
+recorded in UPSTREAM.md.
+
+Copyright and licensing per file
+--------------------------------
+
+Files carrying a "COPYRIGHT,BSD / Copyright (c) 2012, Texas Instruments
+Incorporated" header (all .c/.h files except USBSerial.cpp and
+USBSerial.h, plus USB_config/1CDC_descTool.inf) are licensed under the
+3-clause BSD license, reproduced in LICENSES/BSD-3-Clause-TI.txt. Their
+copyright headers are kept intact and unmodified.
+
+USBSerial.cpp and USBSerial.h (formerly NewSoftSerial, ported from
+Arduino to Energia) are licensed under the GNU Lesser General Public
+License, either version 2.1 of the License, or (at your option) any
+later version. The full text is in LICENSE.
+
+The remaining files without a license header (keywords.txt,
+library.properties, examples/*) come from the same upstream packages and
+are distributed under the same terms as the library as a whole.
+
+License of this distribution
+----------------------------
+
+This combined distribution is licensed under the GNU Lesser General
+Public License, version 2.1 or (at your option) any later version, as
+stated in LICENSE. The BSD-licensed Texas Instruments files keep their
+own license; nothing in LICENSE relicenses them.
+
+Trademarks and endorsement (Texas Instruments BSD clause 3)
+-----------------------------------------------------------
+
+Neither the name of Texas Instruments Incorporated nor the names of its
+contributors, nor the name "Energia", may be used to endorse or promote
+products derived from this software without specific prior written
+permission. This project uses those names only to state the origin of
+the code.
+
+Modifications (GNU LGPL version 2, section 2(a))
+------------------------------------------------
+
+This is a modified version of the upstream library. Modifications are
+applied as individual commits on top of the tag
+`upstream-1.10810.210219`; the complete change history, with dates, is
+available with:
+
+    git log upstream-1.10810.210219..HEAD
+
+The tag itself contains no modifications and is byte-identical to the
+upstream distribution.
