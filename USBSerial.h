@@ -49,6 +49,9 @@ public:
   virtual size_t write(uint8_t byte);
   virtual size_t write(const uint8_t *buffer, size_t size);
   virtual int read();
+  // Bulk read: drains up to size bytes already in the USB buffer with a single
+  // call and returns how many were copied (0 when the buffer is empty).
+  int read(uint8_t *buffer, size_t size);
   virtual void flush();
 
   using Print::write;

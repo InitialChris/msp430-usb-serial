@@ -177,6 +177,27 @@ int USBSerial::read()
   return (int)dataBuffer;
 }
 
+// Same data path as read(), but the USB buffer is drained in one call instead
+// of one cdcReceiveDataInBuffer() per byte, which costs ~38 us per byte.
+int USBSerial::read(uint8_t *buffer, size_t size)
+{
+  WORD limit;
+  WORD count;
+
+  if (buffer == 0 || size == 0){
+    return 0;
+  }
+
+  limit = (size > 0xFFFFu) ? 0xFFFFu : (WORD)size;
+  count = cdcReceiveDataInBuffer((BYTE*)buffer, limit, CDC0_INTFNUM);
+
+  if (count == 0){
+    bCDCDataReceived_event = FALSE;
+  }
+
+  return (int)count;
+}
+
 int USBSerial::available()
 {
   if ( (USB_connectionState() == ST_ENUM_ACTIVE) && (USBCDC_bytesInUSBBuffer(CDC0_INTFNUM) > 0) ) return 1;
