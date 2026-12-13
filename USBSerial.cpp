@@ -41,6 +41,18 @@ USBSerial.cpp (formerly NewSoftSerial.cpp) -
 #include "UsbCdc.h"
 #include "usbConstructs.h"
 
+// The USB interrupt handler lives in UsbIsr.c.  When the library is built as a
+// static archive (as PlatformIO does) nothing references that translation unit,
+// so the linker never pulls it in, USB_UBM_VECTOR keeps pointing at the default
+// handler and the first USB interrupt -- the moment the host starts enumerating
+// -- spins in it forever.  Taking the address below keeps UsbIsr.o in the link,
+// so the vector is installed for every sketch that uses USBSerial, whatever the
+// build system does.
+extern "C" void iUsbInterruptHandler(void);
+extern "C" {
+__attribute__((used)) void *const usbIsrKeepAlive = (void *)&iUsbInterruptHandler;
+}
+
 
 //
 // Statics
