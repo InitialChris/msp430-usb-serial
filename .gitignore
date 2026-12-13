@@ -1,0 +1,38 @@
+# PlatformIO build artifacts and cache (root and subdirectories)
+.pio/
+**/.pio/
+.piolibdeps/
+**/.piolibdeps/
+compile_commands.json
+
+# Editor / IDE metadata and caches
+.vscode/
+**/.vscode/
+*.code-workspace
+
+# Compiled binaries, object files and debug symbols
+*.o
+*.obj
+*.a
+*.lib
+*.elf
+*.hex
+*.bin
+*.out
+*.map
+*.d
+*.su
+*.lst
+*.i
+*.ii
+*.s
+
+# OS and temporary files
+.DS_Store
+Thumbs.db
+Desktop.ini
+*~
+*.tmp
+*.bak
+*.swp
+*.swo
