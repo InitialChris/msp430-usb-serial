@@ -183,10 +183,16 @@ int USBSerial::available()
   return 0;
 }
 
+// cdcSendDataWaitTilDone() treats a zero timeout as "wait forever".  If the
+// host stops reading -- no terminal open, driver not bound, cable pulled in the
+// middle of a transfer -- write() used to spin there forever and the sketch
+// looked frozen.  Poll a finite number of times instead.
+#define USB_TX_TIMEOUT 2000
+
 size_t USBSerial::write(uint8_t b)
 {
 
-  if (cdcSendDataWaitTilDone((BYTE*)&b,1,CDC0_INTFNUM,0)){  	//send char to the Host
+  if (cdcSendDataWaitTilDone((BYTE*)&b, 1, CDC0_INTFNUM, USB_TX_TIMEOUT)){  	//send char to the Host
     return 0;   // could not write
   }
   return 1;
@@ -196,10 +202,14 @@ size_t USBSerial::write(uint8_t b)
 size_t USBSerial::write(const uint8_t *buffer, size_t size)
 {
 
-  if (cdcSendDataWaitTilDone((BYTE*)buffer,size,CDC0_INTFNUM,0)){  	//send char to the Host
+  if (size == 0){
+    return 0;
+  }
+
+  if (cdcSendDataWaitTilDone((BYTE*)buffer, size, CDC0_INTFNUM, USB_TX_TIMEOUT)){  	//send char to the Host
     return 0;   // could not write
   }
-  return 1;
+  return size;
 }
 
 void USBSerial::flush()
