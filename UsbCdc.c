@@ -48,6 +48,10 @@
 //Local Macros
 #define INTFNUM_OFFSET(X)   (X - CDC0_INTFNUM)  //Get the CDC offset
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 static struct _CdcControl {
     ULONG lBaudrate;
     BYTE bDataBits;
@@ -1147,6 +1151,9 @@ void USBCDC_setCTS(BYTE state)
 }
 #endif  //BRIDGE_CDC_PRESENT
 
+#ifdef __cplusplus
+}
+#endif
 #endif  //ifdef _CDC_
 
 /*----------------------------------------------------------------------------+
