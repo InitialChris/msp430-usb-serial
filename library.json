@@ -1,0 +1,37 @@
+{
+  "name": "msp430-usb-serial",
+  "version": "1.1.0",
+  "description": "USB CDC serial library for the MSP430F5529 LaunchPad, derived from the Energia MSP430 core with fixes for hangs and transfers.",
+  "keywords": [
+    "usb",
+    "cdc",
+    "serial",
+    "usbserial",
+    "msp430",
+    "msp430f5529",
+    "energia",
+    "launchpad"
+  ],
+  "authors": [
+    {
+      "name": "InitialChris",
+      "url": "https://github.com/InitialChris",
+      "maintainer": true
+    }
+  ],
+  "license": "LGPL-2.1-or-later",
+  "homepage": "https://github.com/InitialChris/msp430-usb-serial",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/InitialChris/msp430-usb-serial.git"
+  },
+  "frameworks": "arduino",
+  "platforms": "timsp430",
+  "headers": "USBSerial.h",
+  "export": {
+    "exclude": [
+      ".vscode",
+      "**/.vscode"
+    ]
+  }
+}
