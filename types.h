@@ -71,6 +71,11 @@ typedef unsigned short USHORT;
 typedef long LONG;
 typedef unsigned long ULONG;
 typedef void VOID;
+
+/* "VOID" is used as an empty parameter list, e.g. BYTE usbGetLineCoding(VOID);
+   That is valid C but invalid C++, where it declares a parameter of type
+   void.  Alias the keyword instead of typedef-ing it. */
+#define VOID void
 typedef unsigned long HANDLE;
 typedef char *          PSTR;
 typedef int BOOL;
