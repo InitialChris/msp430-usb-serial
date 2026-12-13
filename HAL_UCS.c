@@ -147,12 +147,16 @@ void XT1_Start(uint16_t xtdrive)
     UCSCTL6 &= ~XT1DRIVE_3;                 // Clear XT1drive field
     UCSCTL6 |= xtdrive;                     // Set requested value
   }
-  
+
   UCSCTL6 &= ~XT1OFF;                       // Enable XT1
   UCSCTL6 |= XTS;                           // Enable HF mode
 
-  while (SFRIFG1 & OFIFG) {   // Check OFIFG fault flag
-    UCSCTL7 &= ~(DCOFFG+XT1LFOFFG+XT1HFOFFG+XT2OFFG); // Clear OSC flaut Flags
+  // Wait for the oscillator to come up, but never forever: on a board where
+  // the crystal is missing or broken OFIFG never clears and the original
+  // endless loop hung begin() before the sketch could do anything.
+  uint32_t timeout = 50000;
+  while ((SFRIFG1 & OFIFG) && (--timeout > 0)) {
+    UCSCTL7 &= ~(DCOFFG + XT1LFOFFG + XT1HFOFFG + XT2OFFG); // Clear OSC fault flags
     SFRIFG1 &= ~OFIFG;        // Clear OFIFG fault flag
   }
 }
@@ -203,12 +207,16 @@ void XT2_Start(uint16_t xtdrive)
     UCSCTL6 &= ~XT2DRIVE_3;                 // Clear XT2drive field
     UCSCTL6 |= xtdrive;                     // Set requested value
   }
-  
-  UCSCTL6 &= ~XT2OFF; 
-  
-  while (SFRIFG1 & OFIFG) {                 // Check OFIFG fault flag
-    UCSCTL7 &= ~(DCOFFG+XT1LFOFFG+XT1HFOFFG+XT2OFFG); // Clear OSC flaut Flags
-    SFRIFG1 &= ~OFIFG;                      // Clear OFIFG fault flag
+
+  UCSCTL6 &= ~XT2OFF;                       // Enable XT2
+
+  // Wait for the oscillator to come up, but never forever: on a board where
+  // the crystal is missing or broken OFIFG never clears and the original
+  // endless loop hung begin() before the sketch could do anything.
+  uint32_t timeout = 50000;
+  while ((SFRIFG1 & OFIFG) && (--timeout > 0)) {
+    UCSCTL7 &= ~(DCOFFG + XT1LFOFFG + XT1HFOFFG + XT2OFFG); // Clear OSC fault flags
+    SFRIFG1 &= ~OFIFG;        // Clear OFIFG fault flag
   }
 }
 
